@@ -109,7 +109,7 @@ export const skillGroups = [
     icon: Smartphone,
     title: 'Platforms & Tools',
     subtitle: 'Targets & version control',
-    items: ['Web', 'Android', 'iOS', 'Desktop (EXE)', 'Inno Setup', 'Git', 'GitHub', 'Bitbucket'],
+    items: ['Web', 'Android', 'iOS', 'Inno Setup', 'Git', 'GitHub', 'Bitbucket'],
   },
   {
     icon: Code2,

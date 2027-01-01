@@ -63,13 +63,9 @@ const TECH_LOGOS = {
   'SQL Server (SSMS)': 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg',
   MongoDB: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg',
   Docker: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg',
-  'AWS S3': 'https://api.iconify.design/logos:aws-s3.svg',
-  CloudFront: 'https://api.iconify.design/logos:aws-cloudfront.svg',
   Web: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/chrome/chrome-original.svg',
   Android: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg',
   iOS: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apple/apple-original.svg',
-  'Desktop (EXE)': 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg',
-  'Inno Setup': 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows8/windows8-original.svg',
   Git: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg',
   GitHub: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg',
   Bitbucket: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bitbucket/bitbucket-original.svg',
@@ -199,8 +195,8 @@ export default function App() {
               transition={{ delay: 0.25, duration: 0.6 }}
             >
               I&apos;m <strong>{profile.name}</strong>, a {profile.role} building web, mobile, and
-              desktop applications with <strong>Flutter</strong>, <strong>React.js</strong>, and{' '}
-              <strong>Node.js</strong>.
+              desktop applications with <strong>Flutter</strong>, <strong>React.js</strong>, <strong>Node.js</strong>, and{' '}
+              <strong>Python</strong>.
             </motion.p>
 
             <div className="hero-meta">
@@ -348,8 +344,7 @@ export default function App() {
                     <span className="project-role-tag">{p.role}</span>
                   </div>
                   <h3>{p.title}</h3>
-                  <p>{p.description}</p>
-                  {p.outcome && <p className="project-outcome">{p.outcome}</p>}
+                  <p className="project-summary-clamp">{p.description}</p>
 
                   <button
                     className="project-detail-trigger"
@@ -384,9 +379,7 @@ export default function App() {
             ))}
           </div>
 
-          <p className="small-note">
-            *The resume lists “.NET / Electron (if used)” for the SpaceRivers EXE project.
-          </p>
+         
         </section>
 
         {/* EXPERIENCE & CAREER TIMELINE */}
@@ -451,9 +444,11 @@ export default function App() {
                 <div className="skill-row-items">
                   {g.items.map((x) => {
                     const logoUrl = TECH_LOGOS[x];
+                    const FallbackIcon =
+                      x === 'AWS S3' ? Cloud : x === 'CloudFront' ? Globe : Monitor;
                     return (
                       <span className="tech-pill" key={x}>
-                        {logoUrl && (
+                        {logoUrl ? (
                           <img
                             src={logoUrl}
                             alt=""
@@ -461,6 +456,8 @@ export default function App() {
                             loading="lazy"
                             aria-hidden="true"
                           />
+                        ) : (
+                          <FallbackIcon size={16} aria-hidden="true" />
                         )}
                         {x}
                       </span>
