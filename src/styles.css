@@ -183,79 +183,93 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1260px;
-  margin: 0 auto;
-  padding: 18px 28px;
-  background: rgba(7, 9, 8, 0.78);
-  backdrop-filter: blur(14px);
+  width: 100%;
+  padding: 18px 40px;
+  background: rgba(11, 14, 23, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--surface-2);
-  border: 1px solid var(--line-strong);
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--gradient-accent);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+}
+
+.brand-name {
   font-family: var(--font-display);
-  font-weight: 800;
   font-size: 1.05rem;
-}
-
-.brand-mark span {
-  color: var(--lime);
-}
-
-.brand > span:last-child {
-  display: flex;
-  flex-direction: column;
-  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
-}
-
-.brand small {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--muted);
-  letter-spacing: 0.1em;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 32px;
 }
 
-.nav-links a {
-  font-size: 0.9rem;
+.nav-links a:not(.nav-cta) {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--muted);
+  padding: 4px 0;
   transition: color 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:not(.nav-cta)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--gradient-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+
+.nav-links a:not(.nav-cta):hover {
   color: var(--text);
+}
+
+.nav-links a:not(.nav-cta):hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .nav-cta {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 16px;
-  border-radius: 999px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  color: var(--text) !important;
+  font-weight: 600;
+  font-size: 0.84rem;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-cta:hover {
   background: var(--gradient-accent);
+  border-color: transparent;
   color: #0b0e17 !important;
-  font-weight: 700;
-  font-size: 0.86rem;
 }
 
 .menu-toggle {
@@ -723,11 +737,12 @@ button {
 }
 
 /* About Section */
-.about-layout {
+.about-top-row {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 48px;
-  align-items: start;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 28px;
 }
 
 .about-left h2 {
@@ -741,20 +756,29 @@ button {
   color: var(--muted);
 }
 
-.about-lead {
-  font-size: 1.12rem;
-  color: var(--text);
-  margin: 0 0 28px;
+.about-bio-card {
+  padding: 26px 28px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--lime);
 }
 
-.about-bento {
+.about-lead {
+  font-size: 1.05rem;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.7;
+}
+
+.about-strip {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
 .bento-card {
-  padding: 20px;
+  padding: 22px;
   border-radius: 16px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -781,9 +805,8 @@ button {
 }
 
 .bento-accent {
-  grid-column: 1 / -1;
-  background: linear-gradient(135deg, rgba(184, 255, 87, 0.08), rgba(18, 24, 21, 0.9));
-  border-color: rgba(184, 255, 87, 0.25);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(167, 139, 250, 0.1), rgba(18, 23, 38, 0.92));
+  border-color: rgba(167, 139, 250, 0.35);
 }
 
 /* Philosophy & Exploring */

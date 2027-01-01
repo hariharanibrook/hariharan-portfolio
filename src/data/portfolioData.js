@@ -17,7 +17,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/hariharan-vengatesan',
   resumeUrl: `${import.meta.env.BASE_URL}Hariharan-Resume.pdf`,
   summary:
-    'Full Stack Developer experienced in building scalable web and mobile applications using React.js, Flutter (Android & iOS), and Node.js. Skilled in frontend architecture, workflow automation (n8n), e-learning solutions, and performance optimization.',
+    'Full Stack Developer experienced in building scalable web and mobile applications using React.js, Flutter (Android & iOS), and Node.js. Skilled in frontend architecture, REST APIs, and performance optimization.',
 };
 
 export const education = [
@@ -59,7 +59,7 @@ export const philosophy = [
 export const exploring = [
   {
     label: 'Automation',
-    title: 'n8n Workflow Automation',
+    title: 'API & Workflow Integrations',
     detail: 'Connecting APIs, webhooks, and operational pipelines to reduce manual overhead.',
   },
   {
@@ -89,9 +89,9 @@ export const skillGroups = [
   },
   {
     icon: Layers3,
-    title: 'Backend & Automation',
-    subtitle: 'APIs & workflow orchestration',
-    items: ['Node.js', 'REST API', 'n8n'],
+    title: 'Backend & APIs',
+    subtitle: 'Services & integrations',
+    items: ['Node.js', 'REST API'],
   },
   {
     icon: Database,
@@ -188,63 +188,6 @@ export const projects = [
   },
   {
     no: '04',
-    title: 'iBrook CRM Application',
-    category: 'Web',
-    type: 'WEB · CRM',
-    role: 'Full Stack Developer',
-    description:
-      'Customizable CRM for managing client data, communication, and workflows. Integrated a drag-and-drop template builder with GrapesJS for creating dynamic email templates and forms without coding.',
-    outcome:
-      'Empowered teams to build custom email templates and forms directly inside the CRM.',
-    stack: ['React.js', 'Node.js', 'GrapesJS', 'PostgreSQL', 'MongoDB'],
-    visual: 'crm',
-    highlights: [
-      'Client data & communication management',
-      'Customizable business workflows',
-      'GrapesJS drag-and-drop email builder',
-      'Dynamic form builder & UI/UX',
-    ],
-  },
-  {
-    no: '05',
-    title: 'iBrook ERP Application',
-    category: 'Web',
-    type: 'WEB · ERP',
-    role: 'Full Stack Developer',
-    description:
-      'Enterprise resource planning solution spanning inventory, finance, HR, and project management, featuring scalable backend services, interactive dashboards, and database performance optimization.',
-    outcome:
-      'Improved real-time operational insights and automation across core business modules.',
-    stack: ['React.js', 'Node.js', 'Golang', 'Dgraph'],
-    visual: 'erp',
-    highlights: [
-      'Inventory, finance, HR & project modules',
-      'Interactive analytics dashboards',
-      'Scalable backend services',
-      'Database performance optimization',
-    ],
-  },
-  {
-    no: '06',
-    title: 'Mobile Audit App',
-    category: 'Mobile',
-    type: 'MOBILE · AUDIT',
-    role: 'App Developer',
-    description:
-      'Cross-platform Android & iOS application that digitizes field audits, enabling agents to capture structured audit data and generate instant reports for operational efficiency and compliance tracking.',
-    outcome:
-      'Replaced manual audit paperwork with instant digital reporting and compliance logs.',
-    stack: ['Flutter (Dart)', 'Node.js API', 'Firebase', 'PostgreSQL'],
-    visual: 'audit',
-    highlights: [
-      'Field audit data capture',
-      'Digital audit workflows',
-      'Instant report generation',
-      'Compliance tracking',
-    ],
-  },
-  {
-    no: '07',
     title: 'Vincore',
     category: 'Web',
     type: 'WEB · SUBSCRIPTION MANAGEMENT',
@@ -260,6 +203,24 @@ export const projects = [
       { label: 'Product Site', href: 'https://vincore.io/' },
       { label: 'Dev App', href: 'https://dev.app.vincore.io/login' },
       { label: 'Documentation', href: 'https://docs.vincore.io/' },
+    ],
+  },
+  {
+    no: '05',
+    title: 'Vincore Mobile Application',
+    category: 'Mobile',
+    type: 'MOBILE · SUBSCRIPTION MANAGEMENT',
+    role: 'Full Stack / Mobile App Developer',
+    description:
+      'Cross-platform mobile application for Vincore subscription management, enabling users to manage subscriptions, track billing, and access account workflows on Android and iOS.',
+    outcome:
+      'Extended the Vincore subscription platform to mobile devices with a responsive, cross-platform experience.',
+    stack: ['Flutter (Dart)', 'Node.js', 'REST API'],
+    visual: 'mobile',
+    highlights: [
+      'Subscription management on mobile',
+      'Cross-platform Android & iOS UI',
+      'REST API integration',
     ],
   },
 ];
@@ -300,23 +261,23 @@ export const experience = [
 
 export const additionalWork = [
   {
-    title: 'Spacerivers Help Documentation',
-    role: 'Storyboard Developer',
-    stack: 'Articulate · Rise360 · Canva',
+    title: 'Cross-Platform Mobile Apps',
+    role: 'Android & iOS Delivery',
+    stack: 'Flutter · Dart · Offline Sync · GPS Geofencing',
   },
   {
-    title: 'DMRC Learning Management System',
-    role: 'Storyboard Developer',
-    stack: 'Articulate · Rise360 · Canva',
+    title: 'Full-Stack Web Platforms',
+    role: 'Frontend & API Architecture',
+    stack: 'React.js · TypeScript · Node.js · REST APIs',
   },
   {
-    title: 'School Website UI Development',
-    role: 'Front-End Developer',
-    stack: 'React.js · TypeScript · HTML · CSS · Bootstrap',
+    title: 'Database & Performance',
+    role: 'Data Modeling & Optimization',
+    stack: 'PostgreSQL · MySQL · MongoDB · Query Tuning',
   },
   {
-    title: 'Marketing Landing Pages',
-    role: 'Front-End Developer',
-    stack: 'HTML · CSS · JavaScript · React.js · MUI · SLDS · Tailwind CSS',
+    title: 'Cloud & DevOps',
+    role: 'Deployment & Integrations',
+    stack: 'Docker · AWS S3 · CloudFront',
   },
 ];
