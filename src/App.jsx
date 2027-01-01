@@ -35,7 +35,7 @@ import {
   projects,
   skillGroups,
 } from './data/portfolioData';
-import CustomCursor from './components/CustomCursor';
+import FluidTrailCanvas from './components/FluidTrailCanvas';
 import MagneticButton from './components/MagneticButton';
 import SectionHeading from './components/SectionHeading';
 import HeroVisual, { handlePointerTilt, resetPointerTilt } from './components/HeroVisual';
@@ -44,34 +44,36 @@ import ProjectModal from './components/ProjectModal';
 
 const PROJECT_FILTERS = ['All', 'Mobile', 'Web', 'Desktop'];
 
-const TECH_ICONS = {
-  JavaScript: Braces,
-  Python: Terminal,
-  Dart: Code2,
-  HTML: FileCode2,
-  CSS: Palette,
-  SQL: Database,
-  'React.js': Atom,
-  TypeScript: FileCode2,
-  Flutter: Smartphone,
-  'Node.js': Server,
-  'REST API': Webhook,
-  PostgreSQL: Database,
-  MySQL: Database,
-  'SQL Server (SSMS)': Database,
-  MongoDB: Database,
-  Docker: Container,
-  'AWS S3': Cloud,
-  CloudFront: Globe,
-  Web: Globe,
-  Android: Smartphone,
-  iOS: Smartphone,
-  'Desktop (EXE)': Monitor,
-  'Inno Setup': Monitor,
-  Canva: Palette,
-  Git: GitBranch,
-  GitHub: GitBranch,
-  Bitbucket: GitBranch,
+const TECH_LOGOS = {
+  JavaScript: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
+  Python: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg',
+  Dart: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg',
+  HTML: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg',
+  CSS: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg',
+  SQL: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg',
+  'React.js': 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
+  TypeScript: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg',
+  Flutter: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg',
+  'Tailwind CSS': 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg',
+  'Node.js': 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg',
+  'REST API': 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg',
+  Postman: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg',
+  PostgreSQL: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg',
+  MySQL: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg',
+  'SQL Server (SSMS)': 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg',
+  MongoDB: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg',
+  Docker: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg',
+  'AWS S3': 'https://api.iconify.design/logos:aws-s3.svg',
+  CloudFront: 'https://api.iconify.design/logos:aws-cloudfront.svg',
+  Web: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/chrome/chrome-original.svg',
+  Android: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg',
+  iOS: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apple/apple-original.svg',
+  'Desktop (EXE)': 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg',
+  'Inno Setup': 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows8/windows8-original.svg',
+  Git: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg',
+  GitHub: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg',
+  Bitbucket: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bitbucket/bitbucket-original.svg',
+  Canva: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/canva/canva-original.svg',
 };
 
 export default function App() {
@@ -118,7 +120,7 @@ export default function App() {
 
   return (
     <div className="site-shell">
-      <CustomCursor reduceMotion={reduceMotion} />
+      <FluidTrailCanvas reduceMotion={reduceMotion} />
       {!reduceMotion && <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />}
       <div className="noise" aria-hidden="true" />
       <div className="ambient-glow glow-top" aria-hidden="true" />
@@ -440,38 +442,32 @@ export default function App() {
             text="Technologies, databases, cloud services, and platforms from my resume."
           />
 
-          <div className="skills-grid">
-            {skillGroups.map((g, i) => (
-              <motion.div
-                className="skill-card interactive-card"
-                key={g.title}
-                onPointerMove={handlePointerTilt}
-                onPointerLeave={resetPointerTilt}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ delay: i * 0.05, duration: 0.45 }}
-              >
-                <div className="skill-card-top">
-                  <div className="skill-icon">
-                    <g.icon size={19} />
-                  </div>
-                  <span className="skill-index">0{i + 1}</span>
+          <div className="skills-rows">
+            {skillGroups.map((g) => (
+              <div className="skill-row" key={g.title}>
+                <div className="skill-row-label">
+                  <span>{g.title}</span>
                 </div>
-                <h3>{g.title}</h3>
-                <p className="skill-subtitle">{g.subtitle}</p>
-                <div className="tag-list">
+                <div className="skill-row-items">
                   {g.items.map((x) => {
-                    const TechIcon = TECH_ICONS[x] || Cpu;
+                    const logoUrl = TECH_LOGOS[x];
                     return (
-                      <span className="skill-tag" key={x}>
-                        <TechIcon size={13} aria-hidden="true" />
+                      <span className="tech-pill" key={x}>
+                        {logoUrl && (
+                          <img
+                            src={logoUrl}
+                            alt=""
+                            className="tech-logo"
+                            loading="lazy"
+                            aria-hidden="true"
+                          />
+                        )}
                         {x}
                       </span>
                     );
                   })}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>

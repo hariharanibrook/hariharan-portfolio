@@ -85,13 +85,13 @@ export const skillGroups = [
     icon: Globe2,
     title: 'Frontend',
     subtitle: 'Web & cross-platform UI',
-    items: ['React.js', 'TypeScript', 'Flutter'],
+    items: ['React.js', 'TypeScript', 'Flutter', 'Tailwind CSS'],
   },
   {
     icon: Layers3,
     title: 'Backend & APIs',
     subtitle: 'Services & integrations',
-    items: ['Node.js', 'REST API'],
+    items: ['Node.js', 'REST API', 'Postman'],
   },
   {
     icon: Database,
