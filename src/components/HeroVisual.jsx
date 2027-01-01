@@ -1,4 +1,5 @@
 import React from 'react';
+import GlowCard from './GlowCard';
 
 export function handlePointerTilt(event) {
   if (event.pointerType === 'touch') return;
@@ -21,18 +22,23 @@ export function resetPointerTilt(event) {
 export default function HeroVisual() {
   return (
     <div className="hero-art" aria-label="Developer illustration">
-      <div
+      <GlowCard
         className="hero-image-card interactive-card"
-        onPointerMove={handlePointerTilt}
-        onPointerLeave={resetPointerTilt}
+        glowColor="purple"
       >
-        <img
-          src={`${import.meta.env.BASE_URL}developer-hero.jpg`}
-          alt="Anime-style illustration of Hariharan V, Full Stack Developer, working at a futuristic dual-monitor setup"
-          className="hero-illustration"
-        />
-        <div className="hero-image-overlay" />
-      </div>
+        <div
+          style={{ width: '100%', height: '100%' }}
+          onPointerMove={handlePointerTilt}
+          onPointerLeave={resetPointerTilt}
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}developer-hero.jpg`}
+            alt="Anime-style illustration of Hariharan V, Full Stack Developer, working at a futuristic dual-monitor setup"
+            className="hero-illustration"
+          />
+          <div className="hero-image-overlay" />
+        </div>
+      </GlowCard>
     </div>
   );
 }

@@ -36,6 +36,7 @@ import {
   skillGroups,
 } from './data/portfolioData';
 import FluidTrailCanvas from './components/FluidTrailCanvas';
+import GlowCard from './components/GlowCard';
 import MagneticButton from './components/MagneticButton';
 import SectionHeading from './components/SectionHeading';
 import HeroVisual, { handlePointerTilt, resetPointerTilt } from './components/HeroVisual';
@@ -226,25 +227,29 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="about-bio-card">
+            <GlowCard className="about-bio-card" glowColor="blue">
               <p className="about-lead">{profile.summary}</p>
-            </div>
+            </GlowCard>
           </div>
 
           <div className="about-strip">
-            {education.map((edu) => (
-              <div className="bento-card" key={edu.title}>
+            {education.map((edu, idx) => (
+              <GlowCard
+                className="bento-card"
+                key={edu.title}
+                glowColor={idx === 0 ? 'blue' : 'purple'}
+              >
                 <small>{edu.degree}</small>
                 <strong>{edu.title}</strong>
                 <span>{edu.institution}</span>
                 <span className="bento-period">{edu.period}</span>
-              </div>
+              </GlowCard>
             ))}
-            <div className="bento-card bento-accent">
+            <GlowCard className="bento-card bento-accent" glowColor="green">
               <small>CORE SPECIALIZATION</small>
               <strong>Cross-Platform &amp; Full Stack</strong>
               <span>Flutter (Android &amp; iOS), React.js, Node.js &amp; PostgreSQL</span>
-            </div>
+            </GlowCard>
           </div>
         </section>
 
@@ -263,20 +268,24 @@ export default function App() {
                 }
               />
               <div className="philosophy-list">
-                {philosophy.map((item) => (
-                  <div className="philosophy-item" key={item.index}>
+                {philosophy.map((item, idx) => (
+                  <GlowCard
+                    className="philosophy-item"
+                    key={item.index}
+                    glowColor={['blue', 'purple', 'green'][idx % 3]}
+                  >
                     <span className="phil-index">{item.index}</span>
                     <div>
                       <h3>{item.title}</h3>
                       <p>{item.description}</p>
                     </div>
-                  </div>
+                  </GlowCard>
                 ))}
               </div>
             </div>
 
             <div className="exploring-col">
-              <div className="exploring-panel">
+              <GlowCard className="exploring-panel" glowColor="purple">
                 <span className="eyebrow">CURRENTLY EXPLORING</span>
                 <h3>Continuous learning &amp; modern tooling</h3>
                 <div className="exploring-list">
@@ -288,7 +297,7 @@ export default function App() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </GlowCard>
             </div>
           </div>
         </section>
@@ -325,15 +334,10 @@ export default function App() {
 
           <div className="project-grid">
             {filteredProjects.map((p, i) => (
-              <motion.article
+              <GlowCard
                 className={`project-card interactive-card project-card-${p.visual}`}
                 key={p.no}
-                onPointerMove={handlePointerTilt}
-                onPointerLeave={resetPointerTilt}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.14 }}
-                transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
+                glowColor={['blue', 'purple', 'orange', 'green'][i % 4]}
               >
                 <ProjectVisual type={p.visual} />
                 <div className="project-info">
@@ -375,7 +379,7 @@ export default function App() {
                     </div>
                   )}
                 </div>
-              </motion.article>
+              </GlowCard>
             ))}
           </div>
 
@@ -396,13 +400,10 @@ export default function App() {
 
           <div className="timeline">
             {experience.map((e, i) => (
-              <motion.div
+              <GlowCard
                 className="timeline-item"
                 key={`${e.company}-${e.date}`}
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: i * 0.08, duration: 0.45 }}
+                glowColor={['blue', 'purple', 'green', 'orange'][i % 4]}
               >
                 <div className="timeline-marker">{String(i + 1).padStart(2, '0')}</div>
                 <div className="timeline-content">
@@ -416,7 +417,7 @@ export default function App() {
                   </div>
                   <p>{e.detail}</p>
                 </div>
-              </motion.div>
+              </GlowCard>
             ))}
           </div>
         </section>
@@ -474,12 +475,16 @@ export default function App() {
           <span className="eyebrow">06 / CAPABILITIES</span>
           <h2>What I deliver end-to-end.</h2>
           <div className="other-grid">
-            {additionalWork.map((item) => (
-              <div className="other-card" key={item.title}>
+            {additionalWork.map((item, idx) => (
+              <GlowCard
+                className="other-card"
+                key={item.title}
+                glowColor={['blue', 'purple', 'green', 'orange'][idx % 4]}
+              >
                 <strong>{item.title}</strong>
                 <span className="other-role">{item.role}</span>
                 <span>{item.stack}</span>
-              </div>
+              </GlowCard>
             ))}
           </div>
         </section>

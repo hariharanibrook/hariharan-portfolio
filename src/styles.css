@@ -1734,6 +1734,71 @@ button {
   color: var(--muted);
 }
 
+/* Pointer-tracking GlowCard */
+.glow-card {
+  --radius: 16;
+  --border: 1.5;
+  --size: 220;
+  --border-size: calc(var(--border, 1.5) * 1px);
+  --spotlight-size: calc(var(--size, 220) * 1px);
+  --hue: calc(var(--base, 200) + (var(--xp, 0) * var(--spread, 180)));
+  position: relative;
+  background-image: radial-gradient(
+    var(--spotlight-size) var(--spotlight-size) at
+    calc(var(--x, -200) * 1px)
+    calc(var(--y, -200) * 1px),
+    hsl(var(--hue, 210) 95% 65% / 0.1), transparent
+  );
+  background-attachment: fixed;
+}
+
+[data-glow]::before,
+[data-glow]::after {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: calc(var(--border-size, 1.5px) * -1);
+  border: var(--border-size, 1.5px) solid transparent;
+  border-radius: calc(var(--radius, 16) * 1px);
+  background-attachment: fixed;
+  background-size: calc(100% + (2 * var(--border-size, 1.5px))) calc(100% + (2 * var(--border-size, 1.5px)));
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  -webkit-mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+  mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+  -webkit-mask-clip: padding-box, border-box;
+  mask-clip: padding-box, border-box;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+[data-glow]::before {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size, 220px) * 0.75) calc(var(--spotlight-size, 220px) * 0.75) at
+    calc(var(--x, -200) * 1px)
+    calc(var(--y, -200) * 1px),
+    hsl(var(--hue, 210) 100% 60% / 0.85), transparent 100%
+  );
+  filter: brightness(1.4);
+}
+
+[data-glow]::after {
+  background-image: radial-gradient(
+    calc(var(--spotlight-size, 220px) * 0.45) calc(var(--spotlight-size, 220px) * 0.45) at
+    calc(var(--x, -200) * 1px)
+    calc(var(--y, -200) * 1px),
+    hsl(0 100% 100% / 0.45), transparent 100%
+  );
+}
+
+[data-glow] > [data-glow] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: calc(var(--radius, 16) * 1px);
+}
+
 /* Responsive */
 @media (max-width: 980px) {
   .hero,
