@@ -2,11 +2,27 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import {
   ArrowUpRight,
+  Atom,
+  Braces,
+  Cloud,
+  Code2,
+  Container,
+  Cpu,
+  Database,
   Download,
+  FileCode2,
+  GitBranch,
+  Globe,
   Linkedin,
   Mail,
   Menu,
+  Monitor,
+  Palette,
   Phone,
+  Server,
+  Smartphone,
+  Terminal,
+  Webhook,
   X,
 } from 'lucide-react';
 import {
@@ -27,6 +43,36 @@ import ProjectVisual from './components/ProjectVisual';
 import ProjectModal from './components/ProjectModal';
 
 const PROJECT_FILTERS = ['All', 'Mobile', 'Web', 'Desktop'];
+
+const TECH_ICONS = {
+  JavaScript: Braces,
+  Python: Terminal,
+  Dart: Code2,
+  HTML: FileCode2,
+  CSS: Palette,
+  SQL: Database,
+  'React.js': Atom,
+  TypeScript: FileCode2,
+  Flutter: Smartphone,
+  'Node.js': Server,
+  'REST API': Webhook,
+  PostgreSQL: Database,
+  MySQL: Database,
+  'SQL Server (SSMS)': Database,
+  MongoDB: Database,
+  Docker: Container,
+  'AWS S3': Cloud,
+  CloudFront: Globe,
+  Web: Globe,
+  Android: Smartphone,
+  iOS: Smartphone,
+  'Desktop (EXE)': Monitor,
+  'Inno Setup': Monitor,
+  Canva: Palette,
+  Git: GitBranch,
+  GitHub: GitBranch,
+  Bitbucket: GitBranch,
+};
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -132,15 +178,6 @@ export default function App() {
         {/* HERO SECTION */}
         <section className="hero section-pad" id="home">
           <div className="hero-copy">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="availability"
-            >
-              <span /> BUILDING FOR WEB, MOBILE &amp; DESKTOP
-            </motion.div>
-
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -159,32 +196,10 @@ export default function App() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.25, duration: 0.6 }}
             >
-              I&apos;m <strong>{profile.name}</strong>, a {profile.role} crafting scalable web,
-              mobile, and enterprise applications with <strong>Flutter</strong>,{' '}
-              <strong>React.js</strong>, and <strong>Node.js</strong>.
+              I&apos;m <strong>{profile.name}</strong>, a {profile.role} building web, mobile, and
+              desktop applications with <strong>Flutter</strong>, <strong>React.js</strong>, and{' '}
+              <strong>Node.js</strong>.
             </motion.p>
-
-            <motion.div
-              className="hero-actions"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.55 }}
-            >
-              <MagneticButton as="a" className="button button-primary" href="#work">
-                View selected work <ArrowUpRight size={17} />
-              </MagneticButton>
-              <MagneticButton as="a" className="button button-secondary" href="#contact">
-                Contact me
-              </MagneticButton>
-              <a
-                className="text-link resume-link"
-                href={profile.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Resume <Download size={15} />
-              </a>
-            </motion.div>
 
             <div className="hero-meta">
               <span>BASED IN INDIA</span>
@@ -446,9 +461,15 @@ export default function App() {
                 <h3>{g.title}</h3>
                 <p className="skill-subtitle">{g.subtitle}</p>
                 <div className="tag-list">
-                  {g.items.map((x) => (
-                    <span key={x}>{x}</span>
-                  ))}
+                  {g.items.map((x) => {
+                    const TechIcon = TECH_ICONS[x] || Cpu;
+                    return (
+                      <span className="skill-tag" key={x}>
+                        <TechIcon size={13} aria-hidden="true" />
+                        {x}
+                      </span>
+                    );
+                  })}
                 </div>
               </motion.div>
             ))}

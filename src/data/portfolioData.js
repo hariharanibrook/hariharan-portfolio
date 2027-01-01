@@ -17,7 +17,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/hariharan-vengatesan',
   resumeUrl: `${import.meta.env.BASE_URL}Hariharan-Resume.pdf`,
   summary:
-    'Full Stack Developer experienced in building scalable web and mobile applications using React.js, Flutter (Android & iOS), and Node.js. Skilled in frontend architecture, REST APIs, and performance optimization.',
+    'I build web and mobile applications using React.js, Flutter (Android & iOS), and Node.js. I focus on clean frontend architecture, reliable REST APIs, and practical performance improvements.',
 };
 
 export const education = [
@@ -38,39 +38,39 @@ export const education = [
 export const philosophy = [
   {
     index: '01',
-    title: 'Clean, Scalable Architecture',
+    title: 'Maintainable Code',
     description:
-      'Designing maintainable frontend and backend systems that stay predictable as product requirements grow.',
+      'I write clear, modular code that other developers can easily read, debug, and extend.',
   },
   {
     index: '02',
-    title: 'Performance & Reliability',
+    title: 'Real-World Reliability',
     description:
-      'Focused on debugging, database query optimization, offline-first mobile sync, and responsive UI execution.',
+      'From offline mobile sync to database query tuning, I focus on keeping apps fast and dependable.',
   },
   {
     index: '03',
-    title: 'Cross-Functional Craft',
+    title: 'Team Collaboration',
     description:
-      'Collaborating closely across product, design, and engineering in Agile teams to ship practical, real-world software.',
+      'I work closely with designers, backend engineers, and product teams to ship features on time.',
   },
 ];
 
 export const exploring = [
   {
-    label: 'Automation',
-    title: 'API & Workflow Integrations',
-    detail: 'Connecting APIs, webhooks, and operational pipelines to reduce manual overhead.',
+    label: 'Integrations',
+    title: 'API & Webhook Workflows',
+    detail: 'Connecting third-party services and automating repetitive backend tasks.',
   },
   {
     label: 'Architecture',
-    title: 'Cross-Platform Systems',
-    detail: 'Unifying Flutter mobile, React web, and Node.js backend services under shared domain models.',
+    title: 'Shared Domain Models',
+    detail: 'Keeping Flutter mobile, React web, and Node.js APIs consistent across platforms.',
   },
   {
-    label: 'Optimization',
-    title: 'Database & Query Tuning',
-    detail: 'Improving real-time dashboard responsiveness across PostgreSQL, MongoDB, and Dgraph.',
+    label: 'Performance',
+    title: 'Database Query Tuning',
+    detail: 'Speeding up reporting dashboards and heavy queries in PostgreSQL and MongoDB.',
   },
 ];
 
@@ -97,7 +97,7 @@ export const skillGroups = [
     icon: Database,
     title: 'Databases',
     subtitle: 'Relational & NoSQL stores',
-    items: ['PostgreSQL', 'MySQL', 'MongoDB'],
+    items: ['PostgreSQL', 'MySQL', 'SQL Server (SSMS)', 'MongoDB'],
   },
   {
     icon: Workflow,
@@ -109,7 +109,13 @@ export const skillGroups = [
     icon: Smartphone,
     title: 'Platforms & Tools',
     subtitle: 'Targets & version control',
-    items: ['Web', 'Android', 'iOS', 'Desktop (EXE)', 'Git', 'GitHub', 'Bitbucket'],
+    items: ['Web', 'Android', 'iOS', 'Desktop (EXE)', 'Inno Setup', 'Git', 'GitHub', 'Bitbucket'],
+  },
+  {
+    icon: Code2,
+    title: 'Design & Visuals',
+    subtitle: 'Posters & product assets',
+    items: ['Canva'],
   },
 ];
 

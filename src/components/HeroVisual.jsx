@@ -21,9 +21,6 @@ export function resetPointerTilt(event) {
 export default function HeroVisual() {
   return (
     <div className="hero-art" aria-label="Developer illustration">
-      <div className="hero-orbit-ring ring-outer" aria-hidden="true" />
-      <div className="hero-orbit-ring ring-inner" aria-hidden="true" />
-
       <div
         className="hero-image-card interactive-card"
         onPointerMove={handlePointerTilt}
@@ -35,18 +32,6 @@ export default function HeroVisual() {
           className="hero-illustration"
         />
         <div className="hero-image-overlay" />
-        <div className="hero-image-badge">
-          <span className="badge-dot" />
-          <span>FLUTTER · REACT · NODE.JS</span>
-        </div>
-      </div>
-
-      <div className="workspace-float">
-        <span className="float-icon">&lt;/&gt;</span>
-        <span>
-          <b>Full Stack</b>
-          <small>Web · Mobile · Desktop</small>
-        </span>
       </div>
     </div>
   );
