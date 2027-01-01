@@ -35,7 +35,7 @@ import {
   projects,
   skillGroups,
 } from './data/portfolioData';
-import FluidTrailCanvas from './components/FluidTrailCanvas';
+import ReactiveGlowGrid from './components/ReactiveGlowGrid';
 import GlowCard from './components/GlowCard';
 import MagneticButton from './components/MagneticButton';
 import SectionHeading from './components/SectionHeading';
@@ -117,7 +117,7 @@ export default function App() {
 
   return (
     <div className="site-shell">
-      <FluidTrailCanvas reduceMotion={reduceMotion} />
+      <ReactiveGlowGrid intensity={1.45} ambient={0.65} />
       {!reduceMotion && <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />}
       <div className="noise" aria-hidden="true" />
       <div className="ambient-glow glow-top" aria-hidden="true" />

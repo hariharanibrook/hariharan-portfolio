@@ -1,10 +1,10 @@
 :root {
-  --bg: #0b0e17;
+  --bg: #101422;
   --surface: #121726;
   --surface-2: #192033;
-  --surface-elevated: rgba(25, 32, 51, 0.78);
-  --line: rgba(248, 250, 252, 0.1);
-  --line-strong: rgba(248, 250, 252, 0.18);
+  --surface-elevated: #1e263d;
+  --line: rgba(248, 250, 252, 0.12);
+  --line-strong: rgba(248, 250, 252, 0.2);
   --text: #f8fafc;
   --muted: #94a3b8;
   --lime: #38bdf8;
@@ -55,13 +55,31 @@ button {
   min-height: 100vh;
 }
 
-.fluid-canvas {
+.reactive-glow-bg {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
+  overflow: hidden;
+  background: #070910;
+  opacity: 0.14;
+}
+
+.reactive-glow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.reactive-glow-fallback {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(40% 50% at 30% 40%, rgba(255, 31, 143, 0.22), transparent),
+    radial-gradient(40% 50% at 70% 60%, rgba(31, 139, 255, 0.22), transparent);
 }
 
 /* Scroll Progress */
@@ -1823,6 +1841,31 @@ button {
 }
 
 @media (max-width: 760px) {
+  .section-pad {
+    padding: 56px 18px;
+  }
+
+  .nav-wrap {
+    padding: 14px 18px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+
+  .filter-bar {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-email {
+    font-size: 0.88rem;
+    padding: 14px 18px;
+    max-width: 100%;
+    word-break: break-all;
+  }
+
   .menu-toggle {
     display: inline-flex;
   }
