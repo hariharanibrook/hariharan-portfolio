@@ -15,7 +15,7 @@ export const profile = {
   email: 'harivengatesan74@gmail.com',
   phone: '+91 76391 10331',
   linkedin: 'https://www.linkedin.com/in/hariharan-vengatesan',
-  resumeUrl: '/Hariharan-Resume.pdf',
+  resumeUrl: `${import.meta.env.BASE_URL}Hariharan-Resume.pdf`,
   summary:
     'Full Stack Developer experienced in building scalable web and mobile applications using React.js, Flutter (Android & iOS), and Node.js. Skilled in frontend architecture, workflow automation (n8n), e-learning solutions, and performance optimization.',
 };

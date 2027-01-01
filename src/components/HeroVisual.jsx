@@ -30,7 +30,7 @@ export default function HeroVisual() {
         onPointerLeave={resetPointerTilt}
       >
         <img
-          src="/developer-hero.jpg"
+          src={`${import.meta.env.BASE_URL}developer-hero.jpg`}
           alt="Anime-style illustration of Hariharan V, Full Stack Developer, working at a futuristic dual-monitor setup"
           className="hero-illustration"
         />
