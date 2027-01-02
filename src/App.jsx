@@ -41,6 +41,7 @@ import MagneticButton from './components/MagneticButton';
 import SectionHeading from './components/SectionHeading';
 import HeroVisual, { handlePointerTilt, resetPointerTilt } from './components/HeroVisual';
 import ProjectVisual from './components/ProjectVisual';
+import ProjectFlipArc from './components/ProjectFlipArc';
 import ProjectModal from './components/ProjectModal';
 
 const PROJECT_FILTERS = ['All', 'Mobile', 'Web', 'Desktop'];
@@ -307,56 +308,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="project-grid">
-            {filteredProjects.map((p, i) => (
-              <GlowCard
-                className={`project-card interactive-card project-card-${p.visual}`}
-                key={p.no}
-                glowColor={['blue', 'purple', 'orange', 'green'][i % 4]}
-              >
-                <ProjectVisual type={p.visual} />
-                <div className="project-info">
-                  <div className="project-kicker">
-                    <span>
-                      {p.no} / {p.type}
-                    </span>
-                    <span className="project-role-tag">{p.role}</span>
-                  </div>
-                  <h3>{p.title}</h3>
-                  <p className="project-summary-clamp">{p.description}</p>
-
-                  <button
-                    className="project-detail-trigger"
-                    onClick={() => setActiveProject(p)}
-                  >
-                    View application details <ArrowUpRight size={14} />
-                  </button>
-
-                  <div className="tag-list">
-                    {p.stack.map((s) => (
-                      <span key={s}>{s}</span>
-                    ))}
-                  </div>
-
-                  {p.links && (
-                    <div className="project-links">
-                      {p.links.map((link) => (
-                        <a
-                          href={link.href}
-                          key={link.label}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {link.label}
-                          <ArrowUpRight size={13} />
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </GlowCard>
-            ))}
-          </div>
+          <ProjectFlipArc projects={filteredProjects} onSelect={setActiveProject} />
 
          
         </section>
