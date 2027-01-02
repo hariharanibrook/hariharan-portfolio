@@ -1949,6 +1949,10 @@ button {
 }
 
 @media (max-width: 760px) {
+  .splash-cursor {
+    opacity: 0.35;
+  }
+
   .flip-arc-stage {
     padding: 8px 0 24px;
   }
