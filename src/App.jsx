@@ -123,28 +123,8 @@ export default function App() {
       <div className="ambient-glow glow-top" aria-hidden="true" />
 
       <header className="nav-wrap">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="Back to top">
-          <svg
-            width="36"
-            height="36"
-            viewBox="0 0 36 36"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="brand-svg"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#38bdf8" />
-                <stop offset="50%" stopColor="#a78bfa" />
-                <stop offset="100%" stopColor="#fb7185" />
-              </linearGradient>
-            </defs>
-            <rect x="1" y="1" width="34" height="34" rx="10" stroke="url(#brandGrad)" strokeWidth="1.5" fill="rgba(18, 23, 38, 0.7)" />
-            <path d="M13 13L8.5 18L13 23" stroke="#38bdf8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M23 13L27.5 18L23 23" stroke="#fb7185" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M19.5 11.5L16.5 24.5" stroke="#a78bfa" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
+        <a className="brand-code" href="#home" onClick={closeMenu}>
+          &lt;/Hariharan&gt;
         </a>
 
         <button
@@ -182,11 +162,11 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.08 }}
             >
-              Full stack
+              Software
               <br />
-              developer<span className="lime-dot">.</span>
+              Engineer<span className="lime-dot">.</span>
               <br />
-              <em>Web &amp; mobile.</em>
+              <em>Building digital products.</em>
             </motion.h1>
 
             <motion.p
@@ -195,24 +175,19 @@ export default function App() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.25, duration: 0.6 }}
             >
-              I&apos;m <strong>{profile.name}</strong>, a {profile.role} building web, mobile, and
-              desktop applications with <strong>Flutter</strong>, <strong>React.js</strong>, <strong>Node.js</strong>, and{' '}
-              <strong>Python</strong>.
+              I&apos;m <strong>{profile.name}</strong> — crafting web, mobile, and desktop
+              applications with <strong>Flutter</strong>, <strong>React.js</strong>,{' '}
+              <strong>Node.js</strong>, and <strong>Python</strong>.
             </motion.p>
 
             <div className="hero-meta">
               <span>BASED IN INDIA</span>
-              <span>FLUTTER · REACT.JS · NODE.JS</span>
-              <span>AVAILABLE FOR COLLABORATION</span>
+              <span>WEB · MOBILE · DESKTOP</span>
+              <span>OPEN TO OPPORTUNITIES</span>
             </div>
           </div>
 
           <HeroVisual reduceMotion={reduceMotion} />
-
-          <div className="hero-bottom">
-            <span>SCROLL TO EXPLORE</span>
-            <span className="scroll-line" />
-          </div>
         </section>
 
         {/* ABOUT SECTION */}
@@ -534,12 +509,12 @@ export default function App() {
             H<span>.</span>
           </span>
           <span>
-            HARIHARAN V<small>FULL STACK DEVELOPER</small>
+            HARIHARAN VENGATESAN<small>FULL STACK DEVELOPER</small>
           </span>
         </a>
         <span>DESIGNED &amp; BUILT WITH REACT</span>
         <a href="#home">BACK TO TOP ↑</a>
-        <span>© {new Date().getFullYear()} HARIHARAN V</span>
+        <span>© {new Date().getFullYear()} HARIHARAN VENGATESAN</span>
       </footer>
     </div>
   );

@@ -224,6 +224,17 @@ button {
   border-bottom: 1px solid var(--line);
 }
 
+.brand-code {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -1847,6 +1858,7 @@ button {
 
   .nav-wrap {
     padding: 14px 18px;
+    justify-content: space-between;
   }
 
   .hero-copy h1 {

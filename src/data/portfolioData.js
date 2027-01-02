@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 
 export const profile = {
-  name: 'Hariharan V',
+  name: 'Hariharan Vengatesan',
   role: 'Full Stack Developer',
   tagline: 'Web, Mobile & Desktop Engineering',
   location: 'India',
