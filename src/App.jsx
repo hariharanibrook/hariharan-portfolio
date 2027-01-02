@@ -35,7 +35,7 @@ import {
   projects,
   skillGroups,
 } from './data/portfolioData';
-import ReactiveGlowGrid from './components/ReactiveGlowGrid';
+import SplashCursor from './components/SplashCursor';
 import GlowCard from './components/GlowCard';
 import MagneticButton from './components/MagneticButton';
 import SectionHeading from './components/SectionHeading';
@@ -118,7 +118,15 @@ export default function App() {
 
   return (
     <div className="site-shell">
-      <ReactiveGlowGrid intensity={1.45} ambient={0.65} />
+      <SplashCursor
+        rainbow
+        size={1}
+        force={1}
+        swirl={3}
+        trail={1}
+        clickSplash
+        zIndex={1}
+      />
       {!reduceMotion && <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />}
       <div className="noise" aria-hidden="true" />
       <div className="ambient-glow glow-top" aria-hidden="true" />

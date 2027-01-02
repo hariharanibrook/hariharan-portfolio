@@ -1,19 +1,19 @@
 :root {
-  --bg: #101422;
-  --surface: #121726;
-  --surface-2: #192033;
-  --surface-elevated: #1e263d;
-  --line: rgba(248, 250, 252, 0.12);
-  --line-strong: rgba(248, 250, 252, 0.2);
-  --text: #f8fafc;
-  --muted: #94a3b8;
+  --bg: #111318;
+  --surface: #181b22;
+  --surface-2: #20242e;
+  --surface-elevated: #252a36;
+  --line: rgba(243, 244, 246, 0.09);
+  --line-strong: rgba(243, 244, 246, 0.16);
+  --text: #f3f4f6;
+  --muted: #9ca3af;
   --lime: #38bdf8;
-  --cyan: #a78bfa;
-  --violet: #8b5cf6;
-  --rose: #fb7185;
+  --cyan: #818cf8;
+  --violet: #818cf8;
+  --rose: #f472b6;
   --amber: #fbbf24;
   --emerald: #34d399;
-  --gradient-accent: linear-gradient(135deg, #38bdf8, #a78bfa, #fb7185);
+  --gradient-accent: linear-gradient(135deg, #38bdf8, #818cf8);
   --font-display: 'Syne', 'Manrope', sans-serif;
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'DM Mono', monospace;
@@ -218,7 +218,7 @@ button {
   justify-content: space-between;
   width: 100%;
   padding: 18px 40px;
-  background: rgba(11, 14, 23, 0.82);
+  background: rgba(17, 19, 24, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
@@ -1836,8 +1836,8 @@ button {
   transform: rotateY(180deg);
   padding: 20px;
   justify-content: space-between;
-  background: linear-gradient(155deg, #161d31, #0f1424);
-  border-color: rgba(56, 189, 248, 0.45);
+  background: linear-gradient(155deg, #1b1f29, #13161d);
+  border-color: rgba(56, 189, 248, 0.35);
 }
 
 .flip-back-desc {
